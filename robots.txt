@@ -1,10 +1,11 @@
 User-agent: *
 Allow: /
 
-# Exclude internal components
+# Old copy of the previous site and unused include
+Disallow: /Old/
 Disallow: /assets/includes/
-Disallow: /css/
-Disallow: /js/
 
-# Point to your sitemap
-Sitemap: https://harshkhandal.me/sitemap.xml
+# Note: css/ and js/ stay crawlable. Page content is rendered from js/data.js,
+# so Google needs them to see anything on the page.
+
+Sitemap: https://harshkhandal.dev/sitemap.xml

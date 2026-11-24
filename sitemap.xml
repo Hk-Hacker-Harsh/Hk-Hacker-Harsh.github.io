@@ -1,37 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://harshkhandal.me/index.html</loc>
+    <loc>https://harshkhandal.dev/</loc>
+    <lastmod>2026-11-24</lastmod>
     <priority>1.00</priority>
   </url>
-  
   <url>
-    <loc>https://harshkhandal.me/projects.html</loc>
+    <loc>https://harshkhandal.dev/projects.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://harshkhandal.me/skills.html</loc>
+    <loc>https://harshkhandal.dev/skills.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://harshkhandal.me/experience.html</loc>
+    <loc>https://harshkhandal.dev/experience.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://harshkhandal.me/academics.html</loc>
-    <priority>0.70</priority>
-  </url>
-  <url>
-    <loc>https://harshkhandal.me/contact.html</loc>
+    <loc>https://harshkhandal.dev/map.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <priority>0.60</priority>
   </url>
-
   <url>
-    <loc>https://harshkhandal.me/skill-details.html</loc>
-    <priority>0.50</priority>
+    <loc>https://harshkhandal.dev/academics.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://harshkhandal.me/viewer.html</loc>
-    <priority>0.40</priority>
+    <loc>https://harshkhandal.dev/websites.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://harshkhandal.dev/video-editing.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://harshkhandal.dev/ai-automation.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://harshkhandal.dev/contact.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <priority>0.60</priority>
   </url>
 </urlset>

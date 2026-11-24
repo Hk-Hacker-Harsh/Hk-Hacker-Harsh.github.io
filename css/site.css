@@ -561,3 +561,21 @@ body[data-page="map"] .page-title { font-size: clamp(2rem, 4.5vw, 3.2rem); margi
 body[data-page="map"] .page-lead { font-size: 1rem; margin-bottom: 18px; }
 body[data-page="map"] main.wrap { padding-top: 92px; }
 body[data-page="map"] .map-wrap { height: calc(100vh - 270px); }
+
+/* ---------- Freelance portfolio ---------- */
+.work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.work-link { display: flex; flex-direction: column; gap: 8px; padding: 26px 28px; }
+.work-link h3 { font-size: 1.45rem; margin-top: 10px; }
+.work-link p { color: var(--ink-2); margin: 0; }
+.work-link .go { margin-top: auto; padding-top: 14px; color: var(--amber); font: 600 .88rem var(--mono); }
+@media (max-width: 860px) { .work-grid { grid-template-columns: 1fr; } }
+
+.play { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: rgba(10, 13, 22, .72); border: 2px solid var(--amber); pointer-events: none; transition: transform .25s; }
+.play::after { content: ''; position: absolute; left: 24px; top: 18px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent var(--amber); }
+.project:hover .play { transform: scale(1.1); }
+.modal-video { aspect-ratio: 16 / 9; background: #000; }
+.modal-video.vertical { aspect-ratio: 9 / 16; max-height: 72vh; margin-inline: auto; }
+.modal-video iframe, .modal-video video { width: 100%; height: 100%; border: 0; display: block; }
+
+.quote-band { margin-top: 72px; padding: 30px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.quote-band p { color: var(--ink-2); margin: 6px 0 0; }

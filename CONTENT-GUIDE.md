@@ -174,6 +174,26 @@ These are plain HTML. Open the file and edit the text.
 - Then connect it by adding a pair to `edgeDefs`, for example `['me','new']`.
 - `href` can be an internal page (`experience.html`), a filtered projects page (`projects.html?filter=n8n`), a project pop-up (`projects.html?open=ccrm`) or an external `https://` link.
 
+### Freelance portfolio (websites, video editing, AI automation)
+
+Pages: `websites.html`, `video-editing.html`, `ai-automation.html`. The home page links to them in the "Freelance portfolio" section.
+All their content is in **`js/freelance.js`**, in three lists: `websites`, `video`, `automation`. Each list has a commented example at the top: copy it, remove the `//`, fill it in.
+
+```js
+{
+  title: 'Sharma Dental Clinic',
+  desc: 'WordPress site with appointment booking.',
+  img: 'assets/freelance/websites/sharma-dental.jpg',
+  tags: ['WordPress', 'Elementor'],
+  links: [{ label: 'Visit site', url: 'https://example.com' }]
+},
+```
+
+- `video` can be a YouTube link (normal, `youtu.be` or Shorts) or a file like `assets/freelance/demo.mp4`. The card shows a play button and the video plays in a pop-up. Shorts play in a tall frame.
+- For YouTube, `img` is optional: the YouTube thumbnail is used.
+- Put images in `assets/freelance/` (about 1280x720). An empty list shows a "New work is being added" message.
+- Every pop-up and page has a "Get a quote" button that opens `contact.html` with the subject filled in.
+
 ### Adding a whole new page
 
 1. Copy an existing page (for example `contact.html`) and rename it.

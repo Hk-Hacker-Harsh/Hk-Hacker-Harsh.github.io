@@ -21,7 +21,7 @@ Add one object to a list and the page updates.
 ## Extras
 - Command menu: press `Ctrl K` (or `/`) anywhere
 - Easter egg: the Konami code
-- Contact form opens the visitor's mail app (no server needed)
+- Contact form posts to a Google Apps Script web app (URL in `contact()` in `js/main.js`), which emails the message to me
 
 ## Add real photos
 1. Put images in `assets/moments/` (about 1600px wide, JPG).

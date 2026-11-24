@@ -135,7 +135,8 @@
   /* ---------------- Command palette ---------------- */
   const pages = [
     ['Home', 'index.html', 'page'], ['Projects', 'projects.html', 'page'], ['Skills', 'skills.html', 'page'], ['Full map', 'map.html', 'page'],
-    ['Experience', 'experience.html', 'page'], ['Academics & certificates', 'academics.html', 'page'], ['Contact', 'contact.html', 'page']
+    ['Experience', 'experience.html', 'page'], ['Academics & certificates', 'academics.html', 'page'], ['Contact', 'contact.html', 'page'],
+    ['Website portfolio', 'websites.html', 'page'], ['Video editing portfolio', 'video-editing.html', 'page'], ['AI automation portfolio', 'ai-automation.html', 'page']
   ];
   const cmds = [
     ...pages.map(([t, u]) => ({ t: 'Go to ' + t, s: 'page', k: t, run: () => navigateTo(u) })),
@@ -185,7 +186,7 @@
     const api = {
       el: m, body: $('.modal-content', m),
       open(html) { last = document.activeElement; api.body.innerHTML = html; m.classList.add('open'); document.body.style.overflow = 'hidden'; $('.modal-close', m).focus(); },
-      close() { m.classList.remove('open'); document.body.style.overflow = ''; if (last) last.focus(); }
+      close() { $$('iframe, video', api.body).forEach(v => v.remove()); m.classList.remove('open'); document.body.style.overflow = ''; if (last) last.focus(); }
     };
     m.addEventListener('mousedown', e => { if (e.target === m) api.close(); });
     $('.modal-close', m).addEventListener('click', api.close);
@@ -434,10 +435,54 @@
     bindCards(); initScramble();
   }
 
+  /* ---------- Freelance portfolio (websites / video / automation) ---------- */
+  function work() {
+    const key = document.body.dataset.work, items = ((window.FREELANCE || {})[key] || []).filter(Boolean);
+    const grid = $('#work-grid'), quote = $('.quote-band a')?.getAttribute('href') || 'contact.html';
+    // YouTube link -> { id, vertical }. Accepts watch?v=, youtu.be/, /shorts/, /embed/.
+    const yt = u => { const m = /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/.exec(u || ''); return m && { id: m[1], vertical: /\/shorts\//.test(u) }; };
+    const isFile = u => /\.(mp4|webm)$/i.test(u || '');
+    const thumb = x => x.img || (yt(x.video) ? `https://i.ytimg.com/vi/${yt(x.video).id}/hqdefault.jpg` : '');
+    const tags = x => x.tags || [], links = x => x.links || [];
+
+    if (!items.length) {
+      grid.innerHTML = `<div class="empty"><b>New work is being added</b>Samples will appear here soon. Want to see something specific?<br><a class="btn btn-sm" href="${esc(quote)}">Ask me</a></div>`;
+      initScramble(); return;
+    }
+    grid.innerHTML = items.map((x, i) => `
+      <button class="card project" data-tilt data-i="${i}" aria-label="Open ${esc(x.title)}">
+        <div class="project-img">${imgTag(thumb(x), '')}${x.video ? '<span class="play" aria-hidden="true"></span>' : ''}</div>
+        <div class="project-body"><h3>${esc(x.title)}</h3><p>${esc(x.desc || '')}</p>
+        <div class="tags">${tags(x).map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
+      </button>`).join('');
+
+    const modal = makeModal();
+    function media(x) {
+      const v = yt(x.video);
+      if (v) return `<div class="modal-video${v.vertical ? ' vertical' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${esc(x.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+      if (isFile(x.video)) return `<div class="modal-video"><video src="${esc(x.video)}" controls autoplay playsinline></video></div>`;
+      return `<div class="modal-img">${imgTag(thumb(x), x.title)}</div>`;
+    }
+    function openItem(x) {
+      modal.open(`${media(x)}
+        <div class="modal-text">
+          <div class="modal-tags">${tags(x).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+          <h2>${esc(x.title)}</h2>${x.desc ? `<p>${esc(x.desc)}</p>` : ''}
+          <div class="modal-links">${links(x).map((l, i) => `<a class="btn ${i ? '' : 'btn-primary'} btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
+          <a class="btn btn-sm${links(x).length ? '' : ' btn-primary'}" href="${esc(quote)}">Get a quote</a></div>
+        </div>`);
+    }
+    grid.addEventListener('click', e => { const c = e.target.closest('.project[data-i]'); if (c) openItem(items[+c.dataset.i]); });
+    bindCards(grid); initScramble();
+  }
+
   /* ---------- Contact ---------- */
   function contact() {
     $('#copy-email').addEventListener('click', copyEmail);
     const form = $('#contact-form'), status = $('#form-status');
+    // "Get a quote" buttons link here with ?subject=...
+    const subj = params.get('subject');
+    if (subj) { $('#f-title').value = subj.slice(0, 120); $('#f-msg').focus({ preventScroll: true }); }
     const btn = $('button[type="submit"]', form);
     const btnLabel = btn.textContent;
     // Google Apps Script web app URL (same one as the old site)
@@ -491,5 +536,5 @@
     }
   }
 
-  ({ home, projects, skills, experience, academics, contact, viewer, map: () => {} }[page] || initScramble)();
+  ({ home, projects, skills, experience, academics, contact, viewer, work, map: () => {} }[page] || initScramble)();
 })();
