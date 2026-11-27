@@ -29,6 +29,13 @@ window.FREELANCE = {
     //   tags: ['WordPress', 'Elementor'],
     //   links: [{ label: 'Visit site', url: 'https://example.com' }]
     // },
+    {
+      title: 'PustakMart: Buy & Sell Second Hand Books Online',
+      desc: 'WordPress + WooCommerce marketplace I built and ran for buying and selling used books, with sell requests, donations and SEO that reached 40K+ impressions with zero ad spend.',
+      img: 'assets/images/projects/Pustakmart.png',
+      tags: ['WordPress', 'WooCommerce', 'SEO'],
+      links: [{ label: 'Visit site (not active now)', url: 'https://pustakmart.com/' }]
+    },
   ],
 
   /* ---------- video-editing.html ---------- */
@@ -57,6 +64,19 @@ window.FREELANCE = {
     //   tags: ['n8n', 'OpenAI', 'Google Sheets'],
     //   links: [{ label: 'GitHub', url: 'https://github.com/...' }]
     // },
+    {
+      title: "What's Going On: Automated News-to-Video Platform",
+      desc: 'A fully autonomous AI media pipeline: it ingests breaking news, verifies facts through a Cloudflare Worker API, generates vertical graphics with FLUX.2, renders faceless short videos with TTS and burned-in subtitles (FastAPI + FFmpeg), and auto-publishes to Blogger, Facebook, Instagram, LinkedIn and Telegram via Make.com.',
+      img: "assets/images/projects/What's-Going-On.png",
+      tags: ['AI', 'Make.com', 'n8n', 'FastAPI', 'FFmpeg'],
+      links: [
+        { label: 'View GitHub', url: "https://github.com/Hk-Hacker-Harsh/Workflows/tree/main/What's%20Going%20On" },
+        { label: 'Blogger', url: 'https://whatsgoingon.harshkhandal.dev/' },
+        { label: 'Instagram', url: 'https://www.instagram.com/whats_.going_on/' },
+        { label: 'Facebook', url: 'https://www.facebook.com/people/Whats-Going-On/61589833215074/' },
+        { label: 'LinkedIn', url: 'https://www.linkedin.com/company/whats-goingon/' }
+      ]
+    },
   ]
 
 };
