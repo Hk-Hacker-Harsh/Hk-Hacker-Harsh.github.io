@@ -252,7 +252,7 @@
     inView($$('[data-count]'), countUp, .6);
 
     // Recent builds
-    const feat = ['whats-going-on', 'ccrm', 'placement-portal'].map(id => D.projects.find(p => p.id === id));
+    const feat = ['loan-fraud-scanner', 'scam-platform', 'ccrm'].map(id => D.projects.find(p => p.id === id));
     $('#featured').innerHTML = feat.map(p => `
       <a class="card project" data-tilt href="projects.html?open=${esc(p.id)}">
         <div class="project-img">${imgTag(p.img, p.title)}</div>
@@ -373,6 +373,7 @@
         <article class="card exp" data-tilt>
           <div class="exp-head"><div><h3>${esc(x.title)}</h3><div class="exp-org">${esc(x.org)}</div></div><span class="exp-period">${esc(x.period)}</span></div>
           <p class="desc">${esc(x.desc)}</p>
+          ${x.points ? `<ul class="exp-points">${x.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
           <button class="expand" aria-expanded="false" aria-controls="ex-${i}"><i>+</i> <span>View insights</span></button>
           <div class="extra" id="ex-${i}"><div><div class="extra-in">
             ${x.photo ? `<figure class="exp-photo"><img src="${esc(x.photo)}" alt="${esc(x.photoCaption || x.org)}" loading="lazy" onerror="this.closest('figure').remove()">${x.photoCaption ? `<figcaption>${esc(x.photoCaption)}</figcaption>` : ''}</figure>` : ''}
@@ -459,7 +460,7 @@
     const modal = makeModal();
     function media(x) {
       const v = yt(x.video);
-      if (v) return `<div class="modal-video${v.vertical ? ' vertical' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${esc(x.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+      if (v) return `<div class="modal-video${v.vertical ? ' vertical' : ''}"><iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0" title="${esc(x.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
       if (isFile(x.video)) return `<div class="modal-video"><video src="${esc(x.video)}" controls autoplay playsinline></video></div>`;
       return `<div class="modal-img">${imgTag(thumb(x), x.title)}</div>`;
     }
@@ -468,7 +469,7 @@
         <div class="modal-text">
           <div class="modal-tags">${tags(x).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
           <h2>${esc(x.title)}</h2>${x.desc ? `<p>${esc(x.desc)}</p>` : ''}
-          <div class="modal-links">${links(x).map((l, i) => `<a class="btn ${i ? '' : 'btn-primary'} btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
+          <div class="modal-links">${yt(x.video) ? `<a class="btn btn-sm" href="https://www.youtube.com/watch?v=${yt(x.video).id}" target="_blank" rel="noopener">Watch on YouTube</a>` : ''}${links(x).map((l, i) => `<a class="btn ${i ? '' : 'btn-primary'} btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
           <a class="btn btn-sm${links(x).length ? '' : ' btn-primary'}" href="${esc(quote)}">Get a quote</a></div>
         </div>`);
     }

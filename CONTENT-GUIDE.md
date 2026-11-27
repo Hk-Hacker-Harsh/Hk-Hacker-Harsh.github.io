@@ -30,7 +30,7 @@ Shows on Projects page, the map, and the `Ctrl K` menu.
 Notes:
 - The first link becomes the main (amber) button.
 - A new tag automatically appears as a filter chip and as a skill node on the map.
-- To change which 3 projects show under "Recent builds" on the home page, edit the list `['whats-going-on', 'ccrm', 'placement-portal']` inside `home()` in `js/main.js` (use project `id`s).
+- To change which 3 projects show under "Recent builds" on the home page, edit the list `['loan-fraud-scanner', 'scam-platform', 'ccrm']` inside `home()` in `js/main.js` (use project `id`s).
 
 ## 2. Skill  (`skills` in `js/data.js`)
 
@@ -61,6 +61,7 @@ data: {
   org: 'Company Name',
   period: 'Jan 2027 - Mar 2027',
   desc: 'Short summary shown on the card.',
+  points: ['Optional bullet one', 'Optional bullet two'],   // optional: bullet list shown under desc
   learnings: 'What you learned. Shown when the card is opened.',
   status: { type: 'success', text: 'Success - What you delivered.' },
   //  type is one of: 'ongoing' | 'success' | 'fail'
@@ -121,9 +122,9 @@ The certificate count on the home page updates by itself. To show a certificate 
 
 Chip `k` values: `ongoing` (amber), `ok` (green), `future` (outlined), `mute` (grey), `score` (cyan).
 
-## 7. Moments, real photos  (`gallery` in `js/data.js`)
+## 7. Milestones, real photos  (`gallery` in `js/data.js`)
 
-Shows as a "Moments" strip on the **home page**, between "Recent builds" and "Mission log". It stays hidden while the list is empty.
+Shows as a "Milestones" strip on the **home page**, between "Recent builds" and "Mission log". It stays hidden while the list is empty.
 
 ```js
 {

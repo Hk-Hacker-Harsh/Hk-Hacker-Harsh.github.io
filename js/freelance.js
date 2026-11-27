@@ -39,6 +39,12 @@ window.FREELANCE = {
     //   video: 'https://www.youtube.com/watch?v=VIDEO_ID',
     //   tags: ['YouTube', 'Premiere Pro']
     // },
+    {
+      title: 'Wahi Ravan Hu Mai | Rap Song | Fan Made',
+      desc: 'Fan-made rap music video, edited to the beat.',
+      video: 'https://youtu.be/jYDGSAjTP9g',
+      tags: ['YouTube', 'Music video']
+    },
   ],
 
   /* ---------- ai-automation.html ---------- */

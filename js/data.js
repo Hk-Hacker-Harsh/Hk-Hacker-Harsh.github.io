@@ -8,10 +8,30 @@ window.PORTFOLIO = {
   /* ---------- Moments: real photos (certificate handovers, wins, events) ----------
      Put image files in assets/moments/ and add one entry per photo. Empty list = section stays hidden.
      { img: 'assets/moments/phq-certificate.jpg', caption: 'Receiving my certificate at Rajasthan Police HQ', date: 'Aug 2026', note: 'Optional longer text for the pop-up.' } */
-  gallery: [],
+  gallery: [
+    { img: 'assets/moments/PHQ_Internship_Combined.jpg', caption: 'Receiving my internship certificate at Cyber Crime PHQ Rajasthan', date: 'Nov 2026', note: 'With SP Sumeet Meharda (IPS) and my mentor Ravindra Tanwar (RPS), Cyber Crime PHQ, Jaipur.' }
+  ],
 
   /* ---------- Projects (newest first) ---------- */
   projects: [
+    {
+      id: 'loan-fraud-scanner',
+      title: 'Loan Fraud Website Scanner',
+      short: 'Finds newly registered Indian instant-loan websites, scans each one with 31 weighted checks and ranks suspicious ones for human review. Built during my internship at Rajasthan Police HQ.',
+      full: 'An automated detection pipeline that discovers new domains from certificate transparency logs (certstream, crt.sh), new .in registrations and search engines, keeps only Indian loan-related ones, then opens each site in a real browser (Playwright, with OCR for text inside images). It runs 31 weighted checks covering the domain, page text, code, contact and payment details, VirusTotal reputation, traffic estimates and the RBI registry of NBFCs and banks, and sorts every site into a category with written reasons and evidence stored in SQLite. A site is flagged as a fraud candidate only when its score passes the threshold and at least one hard check fires, and the output is a ranked list for human review rather than a final verdict.',
+      tags: ['python', 'cyber', 'osint', 'threat-intel', 'sql'],
+      img: 'https://opengraph.githubassets.com/1/Hk-Hacker-Harsh/loan-fraud-site-scanner',
+      links: [{ label: 'View GitHub', url: 'https://github.com/Hk-Hacker-Harsh/loan-fraud-site-scanner' }]
+    },
+    {
+      id: 'scam-platform',
+      title: 'Satark - Scam Intelligence Platform (PS01)',
+      short: 'Built: citizens check a suspicious message, e-mail, URL or .apk and get a risk verdict with reasons, while police triage cases and link scams into campaigns.',
+      full: 'Satark is a scam intelligence platform built for the Rajasthan Police R4C Hackathon 2026 (problem statement PS01 - Not Selected for Offline round). It checks suspicious messages, links, screenshots and QR codes (OCR), e-mails and Android .apk files (static analysis only, never executed) with 106 rule-based checks, pulls out phone numbers, UPI IDs and domains, and links cases that share them into campaigns. Citizens can use a Vue 3 website, a Chrome extension with a snip tool or a Telegram bot. The login-protected officer dashboard (Flask API) has cases and search, Confirmed fraud / Verified official labels, a Cytoscape.js link graph, campaigns, a heat-list, an audit log and PDF reports. A local AI assistant (Ollama) explains results in English and Hindi, but the rules always decide the verdict. Security features include CSRF protection, an SSRF-safe fetcher and CSP headers.',
+      tags: ['python', 'flask', 'cyber', 'threat-intel', 'cytoscape', 'ai', 'js', 'sql'],
+      img: 'assets/images/projects/Scam_Platform_Screenshot.png',
+      links: [{ label: 'View GitHub', url: 'https://github.com/Hk-Hacker-Harsh/Scam_Platform' }]
+    },
     {
       id: 'whats-going-on',
       title: 'What’s Going On: Automated Short-Form Video & News Distribution Platform',
@@ -32,7 +52,7 @@ window.PORTFOLIO = {
       title: 'Cyber Cell Record Mapper (CCRM)',
       short: 'An open-source, lightweight forensic link-analysis intelligence tool designed for local Cyber Cell units to automatically cross-examine and visualize multi-modal operational data sheets.',
       full: 'This specialized investigative platform features Multi-Modal Link Analysis to seamlessly render telephone numbers, UPI/bank accounts, and transactional vectors into a unified graph dashboard. Designed for high-efficiency intelligence workflows, the system supports Batch Document Staging to upload multiple tracking files simultaneously, intelligently abstracting primary column headers to configure the entire batch at once. To ensure absolute flexibility across varying telecom providers (like Jio and Airtel) or financial institutions (such as SBI and HDFC), its Dynamic Schema-Agnostic Mapping utilizes a drag-and-drop UI panel for on-the-fly column mapping without rigid system locks. Operating with a focus on data integrity, the platform leverages Volatile In-Memory Processing to parse application streams entirely within memory, bypassing disk storage writes to eliminate forensic cross-contamination on host machines. Finally, investigators can save and resume operations at any point using Custom Forensic Workspace Backups, which export active graph layers and pipeline configurations into a single, transportable .ccrm project file.',
-      tags: ['python', 'js', 'html', 'cyber', 'css'],
+      tags: ['python', 'flask', 'pandas', 'cytoscape', 'forensics', 'js', 'html', 'cyber', 'css'],
       img: 'assets/images/projects/CCRM.png',
       links: [{ label: 'View GitHub', url: 'https://github.com/Hk-Hacker-Harsh/Cyber_Cell_Record_Mapper' }]
     },
@@ -41,7 +61,7 @@ window.PORTFOLIO = {
       title: 'College Placement Portal',
       short: 'College Placement Portal Web Application using Python Flask. IITM BS in Data Science MAD-1 Project, Jan 2026.',
       full: 'A comprehensive, role-based Web Application built to streamline campus recruitments. The portal facilitates seamless interactions between the Institute Admin, Corporate Recruiters (Companies), and Students throughout the hiring lifecycle.',
-      tags: ['python', 'js', 'html', 'bootstrap'],
+      tags: ['python', 'flask', 'js', 'html', 'bootstrap'],
       img: 'assets/images/projects/Placement_Portal.png',
       links: [{ label: 'View GitHub', url: 'https://github.com/Hk-Hacker-Harsh/College-Placement-Portal' }]
     },
@@ -214,7 +234,10 @@ window.PORTFOLIO = {
         { name: 'Cyber Projects', level: 70, tag: 'cyber' },
         { name: 'Networking', level: 85, tag: 'networking' },
         { name: 'VAPT', level: 70, tag: 'vapt' },
-        { name: 'CTF Strategy', level: 75, tag: 'ctf' }
+        { name: 'CTF Strategy', level: 75, tag: 'ctf' },
+        { name: 'OSINT', level: 70, tag: 'osint' },
+        { name: 'Threat Intel & CT Monitoring', level: 65, tag: 'threat-intel' },
+        { name: 'Digital Forensics & CDR Analysis', level: 65, tag: 'forensics' }
       ]
     },
     ai: {
@@ -222,7 +245,8 @@ window.PORTFOLIO = {
       items: [
         { name: 'n8n Automation', level: 60, tag: 'n8n' },
         { name: 'Ollama / LLMs', level: 40, tag: 'ai' },
-        { name: 'Workflow Logic', level: 60, tag: 'automation' }
+        { name: 'Workflow Logic', level: 60, tag: 'automation' },
+        { name: 'Pandas', level: 60, tag: 'pandas' }
       ]
     },
     lang: {
@@ -242,6 +266,8 @@ window.PORTFOLIO = {
       items: [
         { name: 'WordPress', level: 80, tag: 'wordpress' },
         { name: 'Backend Servers and API', level: 75, tag: 'server' },
+        { name: 'Flask', level: 70, tag: 'flask' },
+        { name: 'Cytoscape.js', level: 55, tag: 'cytoscape' },
         { name: 'HTML', level: 70, tag: 'html' },
         { name: 'CSS', level: 60, tag: 'css' },
         { name: 'JS', level: 50, tag: 'js' },
@@ -269,12 +295,21 @@ window.PORTFOLIO = {
       id: 'phq',
       title: 'Rajasthan Police Headquarters Cyber Crime Investigation Internship',
       org: 'Rajasthan Police',
-      period: '10 August 2026 - Ongoing',
-      desc: 'Assisted state cybercrime investigators in analyzing digital evidence, tracking network logs, and tracing online financial fraud patterns. Gained practical experience in digital forensics, OSINT tools, and law enforcement case-reporting procedures.',
+      period: '10 August 2026 - 10 November 2026',
+      desc: 'During my time at PHQ, I focused on bridging data science and digital forensics to solve real bottlenecks:',
+      points: [
+        'Cyber Cell Record Mapper (CCRM): Built a local link-analysis web application (Python, Flask, Pandas, Cytoscape.js) to map telecom Call Detail Records (CDRs) and financial trails, helping investigators visualize complex fraud networks in seconds rather than hours.',
+        'Loan Fraud Detection Ecosystem: Developed an automated detection pipeline combining certificate transparency monitoring, OSINT, and heuristic risk scoring to flag fraudulent instant-loan websites targeting Indian citizens.',
+        'Live Case Support: Assisted with CDR analysis and technical OSINT workflows alongside investigating officers.'
+      ],
       learnings: 'Gained hands-on experience in digital forensics, chain-of-custody protocols, and technical evidence extraction from seized devices. Developed practical skills in analyzing IP logs, Call Detail Records (CDRs), and financial transaction trails to investigate online fraud and cyber threats using OSINT tools.',
-      status: { type: 'ongoing', text: 'Ongoing' },
-      // photo: 'assets/moments/phq.jpg', photoCaption: 'Optional caption',
-      links: []
+      status: { type: 'success', text: 'Success - Completed the internship with a certificate and a letter of recommendation. Both tools I built were used and refined by the team during the internship.' },
+      photo: 'assets/moments/Phq.jpg', photoCaption: 'Receiving my internship certificate at Cyber Crime PHQ, Jaipur',
+      links: [
+        { label: 'Certificates', url: 'viewer.html?file=assets/certificates/RajPol_Internship.pdf' },
+        { label: 'Loan Project link', url: 'https://github.com/Hk-Hacker-Harsh/loan-fraud-site-scanner' },
+        { label: 'CCRM Project link', url: 'https://github.com/Hk-Hacker-Harsh/Cyber_Cell_Record_Mapper' }
+      ]
     },
     {
       id: 'apcsip',

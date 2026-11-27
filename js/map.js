@@ -30,7 +30,7 @@
 
   add('me', 'me', 'Harsh', {
     sub: 'Cybersecurity engineer & penetration tester',
-    desc: 'IIT Madras BS student, EC-Council CEH v13 certified, currently interning at Rajasthan Police Headquarters. Builds security tools and AI automation.',
+    desc: 'IIT Madras BS student, EC-Council CEH v13 certified, completed an internship at Rajasthan Police Headquarters. Builds security tools and AI automation.',
     links: [{ label: 'Contact', url: 'contact.html' }], fixed: true
   });
 
@@ -85,7 +85,7 @@
   const TOOLS = new Set(['python', 'bash', 'html', 'css', 'js', 'php', 'sql', 'bootstrap', 'wordpress', 'n8n', 'godot', 'cad']);
   D.projects.forEach(p => p.tags.forEach(t => link('p-' + p.id, 's-' + t, TOOLS.has(t) ? 'built with' : 'topic')));
 
-  link('x-phq', 's-cyber', 'cyber crime investigation');
+  link('x-phq', 's-cyber', 'cyber crime investigation'); link('x-phq', 's-osint', 'OSINT'); link('x-phq', 'p-ccrm', 'project built here'); link('x-phq', 'p-loan-fraud-scanner', 'project built here');
   link('x-apcsip', 's-cyber', 'cyber security'); link('x-apcsip', 's-python', 'Python scripting'); link('x-apcsip', 'p-ccrm', 'project built here');
   link('x-shadowfox', 's-python', 'Python'); link('x-shadowfox', 's-cyber', 'cyber security');
   link('x-cfss', 's-cyber', 'penetration testing');
