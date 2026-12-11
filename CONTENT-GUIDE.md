@@ -157,7 +157,7 @@ These are plain HTML. Open the file and edit the text.
 | Home numbers (25+ repos, Top 3%) | `index.html` | `data-count="25"` and `data-count="3"` |
 | Mission log cards | `index.html` | `class="card log-card"` |
 | "Find me on" cards (TryHackMe, GitHub, HackTheBox) | `index.html` | `class="card ident"` |
-| Resume link | `index.html` and `js/main.js` | search for `flowcv.com` |
+| Resume | `assets/resume/Harsh_Khandal_Resume.pdf` | replace the PDF, keep the same file name. It opens in `viewer.html` from the home page button and the Ctrl K menu (`index.html` and `js/main.js`, search for `assets/resume`) |
 | Contact cards (LinkedIn, X, Linktree), location line | `contact.html` | `class="card contact-card"` |
 | Page titles and intro sentences | each `.html` file | `<h1 class="page-title">` and `<p class="page-lead">` |
 | Home page graph nodes | `js/graph.js` | the `nodes` list at the top (see below) |

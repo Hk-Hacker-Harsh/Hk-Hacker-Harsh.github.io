@@ -142,7 +142,7 @@
     ...pages.map(([t, u]) => ({ t: 'Go to ' + t, s: 'page', k: t, run: () => navigateTo(u) })),
     ...D.projects.map(p => ({ t: p.title.split(':')[0], s: 'project', k: p.tags.join(' '), run: () => navigateTo('projects.html?open=' + p.id) })),
     { t: 'Copy email address', s: 'action', k: 'mail contact', run: copyEmail },
-    { t: 'Download resume', s: 'action', k: 'cv', run: () => window.open('https://flowcv.com/resume/rqnekh3fdcvd', '_blank', 'noopener') },
+    { t: 'View resume', s: 'action', k: 'cv resume download', run: () => navigateTo('viewer.html?file=assets/resume/Harsh_Khandal_Resume.pdf') },
     { t: 'Open GitHub', s: 'link', k: 'code', run: () => window.open('https://github.com/Hk-Hacker-Harsh', '_blank', 'noopener') },
     { t: 'Open LinkedIn', s: 'link', k: 'network', run: () => window.open('https://linkedin.com/in/harsh-khandal-4941522b1/', '_blank', 'noopener') },
     { t: 'Open TryHackMe profile', s: 'link', k: 'ctf', run: () => window.open('https://tryhackme.com/p/Hk.Hacker', '_blank', 'noopener') }
@@ -525,6 +525,12 @@
     }
     name.textContent = decodeURIComponent(file.split('/').pop());
     dl.href = file;
+    if (file.startsWith('assets/resume/')) {
+      document.title = 'Resume | Harsh Khandal';
+      $('.viewer .page-title').textContent = 'Resume';
+      const back = $('.viewer-bar a[href="academics.html"]');
+      if (back) { back.href = 'index.html'; back.textContent = 'Back to home'; }
+    }
     if (/\.pdf$/i.test(file)) {
       const emb = document.createElement('iframe');
       emb.src = file; emb.className = 'cert-display'; emb.title = name.textContent;
